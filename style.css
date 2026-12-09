@@ -341,6 +341,48 @@ input[type="checkbox"]:checked::after {
   line-height: 1.5;
 }
 
+/* Lead Form Fields in Summary Card */
+.lead-form-fields {
+    margin-bottom: 2rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+}
+
+.lead-form-fields .form-group {
+    margin-bottom: 0;
+}
+
+.lead-form-fields label {
+    color: rgba(255, 255, 255, 0.6);
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+}
+
+.lead-form-fields input {
+    width: 100%;
+    padding: 1rem 1.2rem;
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 16px;
+    color: #FFFFFF;
+    font-size: 1rem;
+    font-family: inherit;
+    outline: none;
+    transition: all 0.3s ease;
+}
+
+.lead-form-fields input:focus {
+    background: rgba(255, 255, 255, 0.1);
+    border-color: var(--Primary);
+    box-shadow: 0 0 0 4px rgba(16, 185, 129, 0.2);
+}
+
+.lead-form-fields input::placeholder {
+    color: rgba(255, 255, 255, 0.3);
+}
+
 
 
 /* ===== CUSTOM SELECT COMPONENT ===== */
@@ -529,8 +571,8 @@ input[type="checkbox"]:checked::after {
         color: #FFFFFF;
     }
 
-    .total-price {
-        text-shadow: 0 0 40px rgba(16, 185, 129, 0.6);
+        .total-price {
+        text-shadow: 0 0 20px rgba(16, 185, 129, 0.3);
     }
 
     .summary-list li span:last-child {
