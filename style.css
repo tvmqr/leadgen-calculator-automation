@@ -383,6 +383,61 @@ input[type="checkbox"]:checked::after {
     color: rgba(255, 255, 255, 0.3);
 }
 
+/* ===== INLINE VALIDATION / FORM STATUS ===== */
+
+.error-message {
+    display: none;
+    color: #ef4444;
+    font-size: 0.75rem;
+    margin-top: 0.4rem;
+    font-weight: 500;
+}
+
+.error-message.is-visible {
+    display: block;
+}
+
+/* На тёмной карточке красный светлее, иначе не читается */
+.lead-form-fields .error-message {
+    color: #fca5a5;
+}
+
+input.error {
+    border-color: #ef4444 !important;
+    box-shadow: 0 0 0 4px rgba(239, 68, 68, 0.2);
+}
+
+.lead-form-fields input.error {
+    border-color: #f87171;
+    box-shadow: 0 0 0 4px rgba(248, 113, 113, 0.2);
+}
+
+.form-status {
+    margin-top: 1rem;
+    font-size: 0.875rem;
+    font-weight: 500;
+    line-height: 1.5;
+    text-align: center;
+}
+
+.form-status:empty {
+    display: none;
+}
+
+.form-status.is-success {
+    color: #6ee7b7;
+}
+
+.form-status.is-error {
+    color: #fca5a5;
+}
+
+.btn-submit:disabled {
+    opacity: 0.7;
+    cursor: wait;
+    transform: none;
+}
+
 
 
 /* ===== CUSTOM SELECT COMPONENT ===== */

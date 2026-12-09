@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Renovation Cost Estimator</title>
+        <title>Калькулятор стоимости ремонта</title>
     <link rel="icon" type="image/x-icon" href="/favicon.png">
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -24,9 +24,9 @@
         <div class="container">
             
             <div class="page-header">
-                <span class="eyebrow">Estimator</span>
-                <h1 class="title">Calculate your renovation cost</h1>
-                <p class="subtitle">Set up your apartment parameters and get a preliminary estimate.</p>
+                <span class="eyebrow">Калькулятор</span>
+                <h1 class="title">Расчет стоимости ремонта</h1>
+                <p class="subtitle">Укажите параметры вашей недвижимости и получите предварительный расчет.</p>
             </div>
 
             <div class="estimator-layout">
@@ -35,80 +35,81 @@
                 <section class="form-section">
                     <form id="calc-form">
                         <div class="form-group">
-                            <label for="area">Apartment area (m²)</label>
+                            <label for="area">Площадь квартиры (м²)</label>
                             <input type="number" id="area" name="area" value="65" min="1" required>
+                            <span class="error-message" id="area-error">Укажите корректную площадь (минимум 1 м²)</span>
                         </div>
 
                         <div class="form-row">
                             <div class="form-group">
-                                <label>Property type</label>
+                                <label>Тип недвижимости</label>
                                 
                                 <input type="hidden" name="property-type" value="secondary" id="prop-input">
                                 
                                 <div class="custom-select" id="prop-select">
                                     <div class="custom-select__trigger">
-                                        <span>Secondary</span>
+                                        <span>Вторичка</span>
                                         <svg class="custom-select__arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
                                     </div>
                                     <ul class="custom-select__options">
-                                        <li data-value="new">New building</li>
-                                        <li data-value="secondary" class="selected">Secondary</li>
+                                        <li data-value="new">Новостройка</li>
+                                        <li data-value="secondary" class="selected">Вторичка</li>
                                     </ul>
                                 </div>
                             </div>
 
                             <div class="form-group">
-                                <label>Renovation type</label>
+                                <label>Тип ремонта</label>
                                 
                                 <input type="hidden" name="renovation-type" value="capital" id="reno-input">
                                 
                                 <div class="custom-select" id="reno-select">
                                     <div class="custom-select__trigger">
-                                        <span>Capital</span>
+                                        <span>Капитальный</span>
                                         <svg class="custom-select__arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
                                     </div>
                                     <ul class="custom-select__options">
-                                        <li data-value="cosmetic">Cosmetic</li>
-                                        <li data-value="capital" class="selected">Capital</li>
-                                        <li data-value="designer">Designer</li>
+                                        <li data-value="cosmetic">Косметический</li>
+                                        <li data-value="capital" class="selected">Капитальный</li>
+                                        <li data-value="designer">Дизайнерский</li>
                                     </ul>
                                 </div>
                             </div>
                         </div>
 
                         <div class="form-group">
-                            <label>Material level</label>
+                            <label>Класс материалов</label>
                             
                             <input type="hidden" name="material-level" value="standard" id="mat-input">
                             
                             <div class="custom-select" id="mat-select">
                                 <div class="custom-select__trigger">
-                                    <span>Standard</span>
+                                    <span>Стандарт</span>
                                     <svg class="custom-select__arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
                                 </div>
                                 <ul class="custom-select__options">
-                                    <li data-value="standard" class="selected">Standard</li>
-                                    <li data-value="premium">Premium</li>
+                                    <li data-value="standard" class="selected">Стандарт</li>
+                                    <li data-value="premium">Премиум</li>
                                 </ul>
                             </div>
                         </div>
 
                         <fieldset class="form-group checkbox-group">
-                            <legend>Additional services</legend>
+                            <legend>Дополнительные услуги</legend>
                             
                             <label class="checkbox-label">
                                 <input type="checkbox" id="service-electrical" name="service-electrical">
-                                <span>Electrical works</span>
+                                <span>Электромонтаж</span>
                             </label>
 
                             <label class="checkbox-label">
                                 <input type="checkbox" id="service-plumbing" name="service-plumbing">
-                                <span>Plumbing works</span>
+                                <span>Сантехника</span>
                             </label>
 
                             <label class="checkbox-label">
                                 <input type="checkbox" id="service-debris" name="service-debris">
-                                <span>Debris removal</span>
+                                <span>Вывоз мусора</span>
                             </label>
                         </fieldset>
                     </form>
@@ -117,41 +118,44 @@
                 <!-- RIGHT COLUMN: SUMMARY CARD -->
                 <aside class="summary-card-wrapper">
                     <div class="summary-card">
-                        <h2 class="summary-title">Your preliminary estimate</h2>
+                        <h2 class="summary-title">Предварительный расчет</h2>
                         
                         <div class="total-price-wrapper">
-                            <span class="total-label">Total price</span>
-                            <div class="total-price" id="total-price">$48,750</div>
+                            <span class="total-label">Итоговая стоимость</span>
+                            <div class="total-price" id="total-price">0 ₽</div>
                         </div>
 
-                                                <ul class="summary-list">
+                        <ul class="summary-list">
                             <li>
-                                <span>Area cost</span>
-                                <span id="sum-area">$48,750</span>
+                                <span>Работы</span>
+                                <span id="sum-area">0 ₽</span>
                             </li>
                             <li>
-                                <span>Materials</span>
-                                <span id="sum-materials">$14,625</span>
+                                <span>Материалы</span>
+                                <span id="sum-materials">0 ₽</span>
                             </li>
                             <li>
-                                <span>Additional services</span>
-                                <span id="sum-services">$0</span>
+                                <span>Доп. услуги</span>
+                                <span id="sum-services">0 ₽</span>
                             </li>
                         </ul>
 
                         <div class="lead-form-fields">
                             <div class="form-group">
-                                <label for="user-name">Your Name</label>
-                                <input type="text" id="user-name" name="user-name" placeholder="Enter your name" required>
+                                <label for="user-name">Ваше имя</label>
+                                <input type="text" id="user-name" name="user-name" placeholder="Введите имя" autocomplete="name">
+                                <span class="error-message" id="name-error">Введите ваше имя</span>
                             </div>
                             <div class="form-group">
-                                <label for="user-contact">Telegram or Phone</label>
-                                <input type="text" id="user-contact" name="user-contact" placeholder="@username or +1..." required>
+                                <label for="user-contact">Telegram или телефон</label>
+                                <input type="text" id="user-contact" name="user-contact" placeholder="@username или +7..." autocomplete="tel">
+                                <span class="error-message" id="contact-error">Введите контакт для связи</span>
                             </div>
                         </div>
 
-                        <button type="button" class="btn-submit" id="submit-btn">Get exact estimate</button>
-                        <p class="disclaimer">Preliminary estimate. Final cost depends on specific tasks and conditions.</p>
+                        <button type="button" class="btn-submit" id="submit-btn">Рассчитать стоимость</button>
+                        <p class="form-status" id="form-status" role="status" aria-live="polite"></p>
+                        <p class="disclaimer">Предварительный расчет. Финальная стоимость зависит от сложности задач.</p>
                     </div>
                 </aside>
 
