@@ -26,7 +26,6 @@ function calculate() {
 
     let areaCost = area * 8000 * (currentData.renovationType === 'capital' ? 1.8 : (currentData.renovationType === 'designer' ? 3 : 1));
     if (currentData.propertyType === 'secondary') areaCost *= 1.15;
-    
     let materialCost = currentData.materialLevel === 'premium' ? areaCost * 0.4 : areaCost * 0.2;
     let servicesCost = (currentData.serviceElectrical ? 15000 : 0) + (currentData.servicePlumbing ? 12000 : 0) + (currentData.serviceDebris ? 5000 : 0);
 
@@ -35,6 +34,7 @@ function calculate() {
     sumArea.textContent = formatMoney(areaCost);
     sumMaterials.textContent = formatMoney(materialCost);
     sumServices.textContent = formatMoney(servicesCost);
+    saveToStorage();
 }
 
 function getUTMData() {
@@ -42,9 +42,46 @@ function getUTMData() {
     return { utm_source: params.get('utm_source') || 'direct', utm_medium: params.get('utm_medium') || 'none', utm_campaign: params.get('utm_campaign') || 'none' };
 }
 
+function saveToStorage() {
+    localStorage.setItem('calcData', JSON.stringify({
+        area: document.querySelector('#area').value,
+        propertyType: document.querySelector('#prop-input').value,
+        renovationType: document.querySelector('#reno-input').value,
+        materialLevel: document.querySelector('#mat-input').value,
+        electrical: document.querySelector('#service-electrical').checked,
+        plumbing: document.querySelector('#service-plumbing').checked,
+        debris: document.querySelector('#service-debris').checked
+    }));
+}
+
+function loadFromStorage() {
+    const data = JSON.parse(localStorage.getItem('calcData'));
+    if (!data) return;
+    document.querySelector('#area').value = data.area;
+    document.querySelector('#prop-input').value = data.propertyType;
+    document.querySelector('#reno-input').value = data.renovationType;
+    document.querySelector('#mat-input').value = data.materialLevel;
+    document.querySelector('#service-electrical').checked = data.electrical;
+    document.querySelector('#service-plumbing').checked = data.plumbing;
+    document.querySelector('#service-debris').checked = data.debris;
+    
+    // Обновляем текст селектов
+    document.querySelectorAll('.custom-select').forEach(s => {
+        const val = s.previousElementSibling.value;
+        const opt = s.querySelector(`li[data-value="${val}"]`);
+        if (opt) {
+            s.querySelectorAll('li').forEach(li => li.classList.remove('selected'));
+            opt.classList.add('selected');
+            s.querySelector('.custom-select__trigger span').textContent = opt.textContent;
+        }
+    });
+    calculate();
+}
+
 submitBtn.addEventListener('click', async function (event) {
     event.preventDefault();
     const areaIn = document.querySelector('#area'), nameIn = document.querySelector('#user-name'), contIn = document.querySelector('#user-contact');
+    const statusMsg = document.querySelector('#form-status');
     [areaIn, nameIn, contIn].forEach(i => i.classList.remove('error'));
     document.querySelectorAll('.error-message').forEach(e => e.classList.remove('is-visible'));
 
@@ -56,20 +93,26 @@ submitBtn.addEventListener('click', async function (event) {
 
     submitBtn.textContent = 'Отправка...'; submitBtn.disabled = true;
     try {
-        const response = await fetch('URL_ИЗ_N8N', {
+        const response = await fetch('http://localhost:5678/webhook-test/f5056f45-3359-4350-9c33-d1bbb6974db8', {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify({ lead: { name: nameIn.value.trim(), contact: contIn.value.trim() }, calc: currentData, marketing: getUTMData(), meta: { url: window.location.href } })
         });
         if (response.ok) {
-            submitBtn.textContent = 'Успешно! ✓';
-            [nameIn, contIn].forEach(i => i.value = '');
-            setTimeout(() => { submitBtn.textContent = 'Рассчитать стоимость'; submitBtn.disabled = false; }, 3000);
+            statusMsg.textContent = 'Успешно! Заявка отправлена.'; statusMsg.className = 'form-status is-success';
+            form.reset(); localStorage.removeItem('calcData');
+            document.querySelectorAll('.custom-select__options li').forEach(li => li.classList.remove('selected'));
+            submitBtn.textContent = 'Рассчитать стоимость'; submitBtn.disabled = false;
         } else throw new Error();
-    } catch { submitBtn.textContent = 'Ошибка, попробуйте снова'; submitBtn.disabled = false; }
+    } catch { statusMsg.textContent = 'Ошибка, попробуйте снова'; statusMsg.className = 'form-status is-error'; submitBtn.disabled = false; }
 });
 
-form.addEventListener('input', calculate); form.addEventListener('change', calculate); calculate();
+[document.querySelector('#user-name'), document.querySelector('#user-contact'), document.querySelector('#area')].forEach(el => {
+    el.addEventListener('input', (e) => { e.target.classList.remove('error'); document.querySelector(`#${e.target.id}-error`)?.classList.remove('is-visible'); });
+});
+
+form.addEventListener('input', calculate); form.addEventListener('change', calculate);
+window.addEventListener('load', loadFromStorage);
 
 // Селекты
 const customSelects = document.querySelectorAll('.custom-select');
