@@ -660,27 +660,83 @@ input.error {
 
 /* ===== RESPONSIVE DESIGN ===== */
 
+html {
+  overflow-x: hidden;
+}
+
+.summary-card {
+  position: relative;
+  overflow: hidden;
+}
+
 @media (max-width: 1024px) {
+  .main-wrapper {
+    padding: 3.5rem 0;
+  }
+
+  .estimator-layout {
+    grid-template-columns: 1fr 360px;
+    gap: 1.5rem;
+  }
+
+  .form-section,
+  .summary-card {
+    padding: 2rem;
+    border-radius: 24px;
+  }
+
+  .total-price {
+    font-size: 2.75rem;
+  }
+}
+
+@media (max-width: 900px) {
   .estimator-layout {
     grid-template-columns: 1fr;
     gap: 2rem;
   }
-  
+
   .summary-card-wrapper {
     position: static;
+    width: 100%;
+  }
+}
+
+@media (max-width: 600px) {
+  .container {
+    padding: 0 1rem;
+  }
+
+  .main-wrapper {
+    padding: 2.5rem 0;
+  }
+
+  .page-header {
+    margin-bottom: 2.5rem;
+  }
+
+  .title {
+    font-size: 1.75rem;
+    line-height: 1.2;
+    word-break: break-word;
+  }
+
+  .subtitle {
+    font-size: 1rem;
   }
 
   .form-row {
     grid-template-columns: 1fr;
-    gap: 1.5rem;
-  }
-  
-  .title {
-    font-size: 2.5rem;
+    gap: 1.25rem;
   }
 
-  .form-section, .summary-card {
-    padding: 2rem;
-    border-radius: 24px;
+  .form-section,
+  .summary-card {
+    padding: 1.25rem;
+    border-radius: 20px;
+  }
+
+  .total-price {
+    font-size: 2.15rem;
   }
 }
